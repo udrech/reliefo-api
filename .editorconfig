@@ -49,5 +49,5 @@ dotnet_diagnostic.SA1400.severity = error
 dotnet_diagnostic.SA1500.severity = warning
 dotnet_diagnostic.SA1501.severity = warning
 
-[**/Migrations/**]
+[{Migrations/**,**/Migrations/**}]
 generated_code = true
