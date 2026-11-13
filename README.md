@@ -220,9 +220,9 @@ dotnet tool install -g dotnet-outdated-tool
    dotnet outdated
    ```
 
-1. Version ändern in reliefo-api.csproj
+1. Version ändern in reliefo-api.csproj und
 
-1. ```bash
+   ```bash
    dotnet restore
    ```
 
