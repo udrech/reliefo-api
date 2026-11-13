@@ -187,7 +187,7 @@ public class BillsController : ControllerBase
         return NoContent();
     }
 
-    private async Task<(string renderId, string filePath)> CreateCarboneReport(object billData)
+    private async Task<(string RenderId, string FilePath)> CreateCarboneReport(object billData)
     {
         var renderUrl = "https://api.carbone.io/render/";
         var templateId = _configuration["Carbone:TemplateId"];
