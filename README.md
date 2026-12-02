@@ -201,10 +201,19 @@ curl "https://api.carbone.io/render/MTAuMjAuMjEuNTIgICAgKGMtlbG4HoVY5y9KPZO49Acm
 
 ## Update .NET SDK
 
-### Windows
+### Windows (manuell)
 
 1. Download von <https://dotnet.microsoft.com/en-us/download>
 1. Installation
+
+### Windows (winget)
+
+```powershell
+dotnet --list-sdks                    # installierte SDKs
+dotnet sdk check                      # prüfen, ob Updates verfügbar sind
+winget search Microsoft.DotNet.SDK    # verfügbare SDK-Versionen
+winget upgrade Microsoft.DotNet.SDK.10
+```
 
 ### WSL (Ubuntu)
 
