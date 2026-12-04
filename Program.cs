@@ -23,7 +23,7 @@ if (app.Environment.IsDevelopment())
 app.MapGet("/api/", () => Results.Text("Reliefo API"));
 
 // version endpoint
-var version = "5";
+var version = "6";
 var releaseDate = "04.12.2026";
 app.MapGet("/api/version", () => Results.Json(new { version, releaseDate }));
 
