@@ -83,9 +83,19 @@ dotnet format reliefo-api.csproj --exclude **/Migrations/** --verify-no-changes
 1. Client clonen + Build
 
 ```bash
+nvm ls-remote --lts | tail -5
+nvm install --lts
+```
+
+```bash
+npm ci
+```
+
+```bash
 git clone https://github.com/udrech/reliefo-client.git
 cd reliefo-client
-ng build --configuration production
+cp /mnt/c/Users/ursdr/workspace/angular/reliefo-client/src/environments/primeui-license.ts ./src/environments/
+npx ng build --configuration production
 ```
 
 1. API clonen + Client in wwwroot kopieren
@@ -154,9 +164,9 @@ sudo docker exec -it <container_id> bash
 ```bash
 echo YOUR_PAT | sudo docker login ghcr.io -u udrech --password-stdin
 sudo docker tag reliefo:latest ghcr.io/udrech/reliefo/reliefo:latest
-sudo docker tag reliefo:latest ghcr.io/udrech/reliefo/reliefo:2
+sudo docker tag reliefo:latest ghcr.io/udrech/reliefo/reliefo:5
 sudo docker push ghcr.io/udrech/reliefo/reliefo:latest
-sudo docker push ghcr.io/udrech/reliefo/reliefo:2
+sudo docker push ghcr.io/udrech/reliefo/reliefo:5
 ```
 
 ## Container Image von GitHub Container Registry pushen (Testversion)
