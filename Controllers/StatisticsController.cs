@@ -59,6 +59,24 @@ public class StatisticsController : ControllerBase
         return Ok(result);
     }
 
+    [HttpGet("appointments-per-therapy")]
+    public async Task<IActionResult> GetAppointmentsPerTherapy([FromQuery] int year)
+    {
+        var result = await _context.Appointments
+            .Where(a => a.AppointmentTimestamp.Year == year)
+            .GroupBy(a => new { a.TherapyId, a.Therapy!.Name })
+            .Select(g => new
+            {
+                g.Key.TherapyId,
+                g.Key.Name,
+                AppointmentCount = g.Count(),
+            })
+            .OrderByDescending(x => x.AppointmentCount)
+            .ToListAsync();
+
+        return Ok(result);
+    }
+
     [HttpGet("income-per-month")]
     public async Task<IActionResult> GetIncomePerMonth([FromQuery] int year)
     {
