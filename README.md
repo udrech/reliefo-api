@@ -78,7 +78,25 @@ dotnet add package StyleCop.Analyzers
 dotnet format reliefo-api.csproj --exclude **/Migrations/** --verify-no-changes
 ```
 
-## Container Image erstellen auf WSL
+## Container Image erstellen und publizieren mit Skripts (WSL)
+
+Die Skripts im WSL-Clone ausführen (nicht unter `/mnt/c/...`). `reliefo-client` muss neben `reliefo-api` liegen, sonst wird es von `build.sh` geklont.
+
+```bash
+cd ~/reliefo-api
+bash scripts/build.sh          # pull API + Client, Client builden, nach wwwroot kopieren, Image reliefo:latest erstellen
+bash scripts/publish.sh 6      # Image als latest und 6 nach ghcr.io pushen
+```
+
+Voraussetzungen:
+
+* Node.js (via nvm) und `pack` sind installiert.
+* PrimeUI-Lizenz liegt unter `/mnt/c/Users/ursdr/workspace/angular/reliefo-client/src/environments/primeui-license.ts` (wird von `build.sh` kopiert).
+* GHCR Personal Access Token liegt in `~/.secrets/ghcr-pat.token` (für `publish.sh`).
+
+Testversionen (z.B. `4-test`) werden von den Skripts nicht unterstützt, dafür die manuellen Schritte unten verwenden.
+
+## Container Image erstellen auf WSL (manuell)
 
 1. Client clonen + Build
 

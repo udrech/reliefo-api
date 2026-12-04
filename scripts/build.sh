@@ -28,6 +28,10 @@ git checkout main
 echo "Pulling latest changes for reliefo-client..."
 git pull
 
+# Copy PrimeUI license (not in git) from the Windows checkout
+echo "Copying PrimeUI license..."
+cp /mnt/c/Users/ursdr/workspace/angular/reliefo-client/src/environments/primeui-license.ts ./src/environments/
+
 # Build reliefo-client (Angular)
 echo "Building reliefo-client (Angular)..."
 npm ci
@@ -45,6 +49,6 @@ echo "Building Docker image with pack..."
 sudo docker image rm reliefo:latest || true
 sudo docker image rm ghcr.io/udrech/reliefo/reliefo:latest || true
 sudo docker image prune -f
-pack build reliefo:latest --builder paketobuildpacks/builder-jammy-base
+sudo pack build reliefo:latest --builder paketobuildpacks/builder-jammy-base
 
 echo "Build completed successfully!"
