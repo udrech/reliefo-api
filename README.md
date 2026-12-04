@@ -83,7 +83,7 @@ dotnet format reliefo-api.csproj --exclude **/Migrations/** --verify-no-changes
 Die Skripts im WSL-Clone ausführen (nicht unter `/mnt/c/...`). `reliefo-client` muss neben `reliefo-api` liegen, sonst wird es von `build.sh` geklont.
 
 ```bash
-cd ~/reliefo-api
+cd ~/workspace/reliefo-api
 bash scripts/build.sh          # pull API + Client, Client builden, nach wwwroot kopieren, Image reliefo:latest erstellen
 bash scripts/publish.sh 6      # Image als latest und 6 nach ghcr.io pushen
 ```
